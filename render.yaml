@@ -1,0 +1,68 @@
+envVarGroups:
+  - name: lottery-shared-secrets
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB_NAME
+        value: lottery_app
+      - key: REDIS_URL
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_WEBHOOK_SECRET
+        sync: false
+      - key: TELEGRAM_INIT_DATA_MAX_AGE_SECONDS
+        value: "86400"
+      - key: TELEBIRR_DEPOSIT_NUMBER
+        value: "0941016936"
+      - key: CBE_DEPOSIT_ACCOUNT
+        value: "1000332273648"
+      - key: CHAPA_SECRET_KEY
+        sync: false
+      - key: CHAPA_WEBHOOK_SECRET
+        sync: false
+      - key: ADMIN_TELEGRAM_IDS
+        sync: false
+      - key: RESPONSIBLE_GAMING_DEFAULT_DAILY_LIMIT_SANTIM
+        value: "100000"
+
+services:
+  - type: web
+    name: lottery-mini-app
+    runtime: node
+    plan: 0.5c-512mb
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    autoDeployTrigger: "off"
+    healthCheckPath: /healthz
+    envVars:
+      - fromGroup: lottery-shared-secrets
+      - key: NODE_ENV
+        value: production
+      - key: APP_BASE_URL
+        value: https://lottery-mini-app.onrender.com
+      - key: TELEGRAM_MINI_APP_URL
+        value: https://lottery-mini-app.onrender.com
+      - key: TELEGRAM_WEBHOOK_URL
+        value: https://lottery-mini-app.onrender.com/api/telegram/webhook
+      - key: CHAPA_WEBHOOK_URL
+        value: https://lottery-mini-app.onrender.com/api/payments/chapa/webhook
+      - key: CHAPA_RETURN_URL
+        value: https://lottery-mini-app.onrender.com
+
+  - type: worker
+    name: lottery-round-worker
+    runtime: node
+    plan: 0.5c-512mb
+    buildCommand: npm ci && npm run build
+    startCommand: npm run worker
+    autoDeployTrigger: "off"
+    envVars:
+      - fromGroup: lottery-shared-secrets
+      - key: NODE_ENV
+        value: production
+      - key: APP_BASE_URL
+        value: https://lottery-mini-app.onrender.com
+

@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{font-family:'DM Sans',sans-serif;color:#f0f2ed;background:#101712;font-synthesis:none;text-rendering:optimizeLegibility;font-optical-sizing:auto;font-weight:400;--muted:#8a948b;--green:#baff72;--panel:#171f19;--border:#2a342c}
+*{box-sizing:border-box}
+body{margin:0;min-width:320px;min-height:100vh;background:radial-gradient(ellipse at 83% 2%,rgba(71,117,54,.17),transparent 30%),#101712}
+button,input{font:inherit}
+button{cursor:pointer}
+.app-shell{max-width:1220px;margin:0 auto;padding:0 40px}
+.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.07)}
+.brand{display:flex;align-items:center;gap:10px;color:#f4f6f1;text-decoration:none;font:800 21px Manrope,sans-serif;letter-spacing:-1px}
+.brand-mark{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--green);color:#15210f;font-size:17px}
+.brand-light{font-weight:500;color:#aab4aa}
+.profile-chip{display:flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid var(--border);border-radius:999px;color:#cad2c9;font-size:13px}
+.online-dot,.live-pill i{width:7px;height:7px;display:inline-block;border-radius:50%;background:var(--green);box-shadow:0 0 11px #baff7280}
+.welcome{display:flex;justify-content:space-between;align-items:center;padding:47px 2px 38px}
+.eyebrow{font:500 10px 'DM Mono',monospace;letter-spacing:1.55px;color:#98a294;margin:0 0 12px}
+.welcome h1{font:700 clamp(38px,5vw,57px)/1.07 Manrope,sans-serif;letter-spacing:-2.8px;margin:0;color:#f1f3ec}
+.welcome h1 span{color:var(--green)}
+.welcome-copy{color:#929c91;font-size:14px;margin:15px 0 0}
+.balance-card{width:290px;background:linear-gradient(130deg,#1d2b1d,#182219);border:1px solid #334333;border-radius:16px;padding:20px 22px}
+.balance-label{font:500 10px 'DM Mono',monospace;letter-spacing:1.15px;color:#aab5a8;display:flex;gap:9px;align-items:center}
+.balance-label span{font-size:15px;color:var(--green)}
+.balance-card strong{display:block;font:700 29px Manrope,sans-serif;margin:12px 0}
+.link-button,.text-button{background:transparent;border:0;color:var(--green);padding:0;font-size:12px}
+.link-button span,.text-button span{margin-left:7px}
+.tabbar{display:flex;gap:27px;border-bottom:1px solid var(--border);margin-bottom:28px}
+.tab{border:0;border-bottom:2px solid transparent;background:none;color:#89948a;padding:0 2px 14px;font-size:13px}
+.tab.active{border-color:var(--green);color:#e8f0e2}
+.tab:first-letter{color:var(--green)}
+.notice{display:flex;align-items:center;gap:10px;background:#282719;border:1px solid #4b4722;color:#f1dfa0;border-radius:10px;padding:12px 14px;font-size:13px;margin:0 0 18px}
+.notice>span{color:var(--green)}.notice button{margin-left:auto;background:none;border:0;color:inherit;font-size:19px}.notice.info{background:#1d2921;border-color:#354538;color:#c5d5c1}
+.loading{padding:42px;text-align:center;color:var(--muted)}.loading span{color:var(--green)}
+.content-grid{display:grid;grid-template-columns:minmax(0,1fr) 286px;gap:22px}
+.section-heading{display:flex;justify-content:space-between;align-items:end;margin:0 0 17px}
+.section-heading .eyebrow{margin-bottom:7px}.section-heading h2,.wallet-main>h2,.history-card h2{font:600 23px Manrope,sans-serif;margin:0;letter-spacing:-.7px}
+.round-count{color:#919c91;font:10px 'DM Mono',monospace;letter-spacing:1px;padding-bottom:4px}
+.game-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.game-tab{min-height:94px;text-align:left;background:#171f19;border:1px solid #263028;border-radius:12px;color:#e3e8df;padding:13px;transition:.18s}
+.game-tab:hover,.game-tab.selected{border-color:#85b858;background:#1a261b}
+.game-tab>span{float:right;color:var(--green);font-size:18px}.game-tab b{display:block;font:600 14px Manrope,sans-serif;margin:3px 0 6px}.game-tab small{font-size:10px;color:#929d91}
+.round-card,.empty-card,.side-card,.history-card{background:var(--panel);border:1px solid var(--border);border-radius:15px}
+.round-card{padding:20px 22px}
+.round-top{display:flex;justify-content:space-between;align-items:center}.live-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 9px;border-radius:99px;background:#243121;color:#d9ebcb;font:10px 'DM Mono',monospace}
+.round-id{font:10px 'DM Mono',monospace;color:#828e83;margin-left:10px;letter-spacing:.7px}
+.ticket-price{font:600 14px Manrope,sans-serif;color:var(--green);text-align:right}.ticket-price small{display:block;color:#8f9a8f;font:10px 'DM Sans',sans-serif;margin-top:3px}
+.round-card h3{font:600 19px Manrope,sans-serif;letter-spacing:-.4px;margin:19px 0 4px}.muted{color:#89958a;font-size:12px;line-height:1.6}.round-card>.muted{margin:0}
+.commitment{margin-top:17px;border-top:1px solid var(--border);padding-top:13px;display:flex;justify-content:space-between;gap:12px;color:#829082;font:9px 'DM Mono',monospace;letter-spacing:.9px}.commitment code{color:#b4c3a9;font-size:10px;letter-spacing:0}
+.selection-label{display:flex;justify-content:space-between;margin:22px 0 11px;color:#a7b0a5;font:10px 'DM Mono',monospace;letter-spacing:.9px}.selection-label small{color:#81917b;font:10px 'DM Mono',monospace}
+.number-grid{display:grid;grid-template-columns:repeat(10,minmax(24px,1fr));gap:7px}
+.number{aspect-ratio:1;border:1px solid #333e34;background:#1d261f;color:#c0c9bd;border-radius:50%;font:11px 'DM Mono',monospace;padding:0;transition:.15s}
+.number:hover{border-color:#8ba979;color:white}.number.selected{background:var(--green);border-color:var(--green);color:#15200f;font-weight:600}
+.primary-button,.secondary-button{border:0;border-radius:9px;padding:12px 16px;font-weight:600;font-size:12px}
+.primary-button{background:var(--green);color:#17210f}.primary-button:hover:not(:disabled){background:#d0ff9a}.primary-button:disabled,.secondary-button:disabled{opacity:.55;cursor:not-allowed}
+.primary-button.wide{width:100%;margin-top:19px}
+.secondary-button{background:#29352b;color:#d4dfd0;border:1px solid #3b4a3c}.secondary-button:hover{background:#344334}
+.side-column{display:flex;flex-direction:column;gap:12px}
+.side-card{padding:19px}.side-card h3{font:600 15px Manrope,sans-serif;margin:0 0 14px}
+.next-card>.eyebrow{margin-bottom:7px}.schedule-row{display:flex;gap:11px;padding:12px 0;border-top:1px solid var(--border)}.schedule-dot{height:8px;width:8px;margin-top:4px;border-radius:50%;background:var(--green);flex:none}.schedule-row b,.schedule-row small{display:block}.schedule-row b{font-size:11px;font-weight:500}.schedule-row small{color:#8e998d;font-size:10px;margin-top:4px}
+.responsible{display:flex;gap:12px;background:#1b281d;border-color:#334032}.responsible-icon{width:28px;height:28px;display:grid;place-items:center;flex:none;border-radius:50%;background:#293d27;color:var(--green);font-size:17px}.responsible h3{margin:2px 0 6px}.responsible p{font-size:11px;line-height:1.5;color:#98a494;margin:0 0 10px}.text-button{font-size:11px}
+.empty-card{text-align:center;padding:35px 20px}.empty-icon{font-size:25px;color:var(--green)}.empty-card h3{font:600 15px Manrope,sans-serif;margin:10px 0 3px}.empty-card p{color:#919b90;font-size:12px;margin:0}
+.bingo-preview{display:grid;grid-template-columns:repeat(5,1fr);max-width:245px;gap:6px;margin:18px auto}.bingo-preview span{aspect-ratio:1;border-radius:7px;background:#253025;color:#596459;display:grid;place-items:center;font:12px 'DM Mono',monospace}.bingo-preview .free{background:#40582f;color:var(--green);font-size:7px}
+.fine-print{font-size:10px;color:#727d73;line-height:1.6;margin:13px 2px}
+.wallet-layout{display:grid;grid-template-columns:1fr 290px;gap:18px}.wallet-main>h2{margin-bottom:18px}.wallet-balance{padding:20px;background:linear-gradient(120deg,#1d2b1d,#172018);border:1px solid #354433;border-radius:14px;margin-bottom:15px}.wallet-balance span,.wallet-balance small{display:block;color:#9eaa9b;font:10px 'DM Mono',monospace;letter-spacing:1px}.wallet-balance strong{display:block;font:700 27px Manrope,sans-serif;margin:10px 0}.wallet-balance small{letter-spacing:0;font-family:'DM Sans',sans-serif}
+.wallet-forms{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-card{display:flex;flex-direction:column;gap:13px;padding:18px;background:var(--panel);border:1px solid var(--border);border-radius:14px}.form-card .eyebrow{margin:0}.form-card h3{font:600 15px Manrope,sans-serif;margin:-7px 0 0}.form-card label,.limit-form label{display:grid;gap:7px;color:#a5b0a3;font-size:11px}.form-card input,.limit-form input{width:100%;height:39px;background:#111813;border:1px solid #354036;border-radius:8px;color:#eff4ed;padding:0 11px;outline:none}.form-card input:focus,.limit-form input:focus{border-color:#8dac72}.form-card>small{font-size:10px;line-height:1.5;color:#849084}.form-card button{margin-top:2px}.limit-form{display:grid;gap:12px}.limit-form .secondary-button{justify-self:start}
+.history-card{padding:21px}.history-card h2{margin-bottom:14px}.transaction-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid var(--border)}.transaction-row b,.transaction-row small{display:block;text-transform:capitalize}.transaction-row b{font-size:12px;font-weight:500}.transaction-row small{font-size:10px;color:#859085;margin-top:4px}.transaction-row strong{font:500 12px 'DM Mono',monospace}.positive{color:var(--green)}.negative{color:#ff9b89}
+.admin-layout{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.5fr);gap:14px}.admin-form{align-self:start}.admin-form select{width:100%;height:39px;background:#111813;border:1px solid #354036;border-radius:8px;color:#eff4ed;padding:0 11px}.withdrawal-row{gap:12px}.withdrawal-row .actions{display:flex;gap:6px}.withdrawal-row button{border:1px solid #3b4a3c;border-radius:7px;padding:7px 9px;background:#29352b;color:#d4dfd0;font-size:10px}.withdrawal-row button:hover{border-color:#87a16f}.bingo-preview.user-card span{color:#e5eee1}
+.draw-result{padding:12px 0;border-top:1px solid var(--border)}.draw-result-top{display:flex;justify-content:space-between;color:#dce5d8;font-size:11px}.draw-result-top small{color:#879387;font-size:10px}.draw-numbers{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}.draw-numbers span{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#29372a;color:#c4e7a9;font:10px 'DM Mono',monospace}.draw-result details{color:#91a08e;font-size:10px}.draw-result summary{cursor:pointer}.draw-result details small{display:block;overflow-wrap:anywhere;margin-top:6px}.draw-result code{color:#c4d8b6;font:9px 'DM Mono',monospace}
+.deposit-instructions{grid-column:1/-1}.deposit-step-heading{display:flex;align-items:center;gap:10px}.deposit-step-heading .eyebrow{margin:0 0 4px}.deposit-step-heading h3{margin:0}.deposit-step{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:#293d27;color:var(--green);font:12px 'DM Mono',monospace}.deposit-amount{font:700 25px Manrope,sans-serif;margin:0;color:#f3f5ee}.deposit-destination{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px;background:#111813;border:1px solid #334033;border-radius:9px}.deposit-destination small{width:100%;font:10px 'DM Mono',monospace;letter-spacing:1px;color:#96a192}.deposit-destination strong{font:600 19px 'DM Mono',monospace;letter-spacing:1px;color:var(--green)}.deposit-destination button,.cancel-deposit{border:0;background:none;color:#a8b89e;font-size:10px;padding:6px}.deposit-warning{font-size:11px;line-height:1.55;color:#c4b987;margin:0}.countdown{font:600 12px 'DM Mono',monospace;color:#ffbd79}.receipt-form{display:grid;gap:12px;border-top:1px solid var(--border);padding-top:15px}.receipt-form label{display:grid;gap:7px;color:#a5b0a3;font-size:11px}.receipt-form textarea,.receipt-form input{width:100%;background:#111813;border:1px solid #354036;border-radius:8px;color:#eff4ed;padding:10px 11px;outline:none;resize:vertical}.receipt-form textarea:focus,.receipt-form input:focus{border-color:#8dac72}.receipt-form>small{font-size:10px;line-height:1.5;color:#849084}.cancel-deposit{justify-self:start;cursor:pointer}.deposit-history{margin-top:14px}.deposit-history h3{font:600 15px Manrope,sans-serif;margin:0 0 8px}.deposit-status{font:10px 'DM Mono',monospace;text-transform:uppercase;color:#d6d8a0}.deposit-status.pending_review{color:#ffca7a}.deposit-status.approved{color:var(--green)}.deposit-status.rejected,.deposit-status.expired{color:#ff9b89}.admin-panels{display:grid;gap:14px}.admin-deposit{padding:12px 0;border-top:1px solid var(--border)}.admin-deposit pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:190px;overflow:auto;margin:8px 0;padding:11px;border-radius:8px;background:#111813;color:#d8e0d3;font:11px/1.5 'DM Sans',sans-serif}.admin-deposit>a{display:inline-block;color:var(--green);font-size:11px;text-decoration:none;margin-bottom:10px}.admin-deposit .actions button:first-child{background:var(--green);color:#17210f}
+footer{display:flex;justify-content:space-between;padding:27px 2px;color:#717d71;font:9px 'DM Mono',monospace;letter-spacing:.65px}footer i{color:var(--green);font-style:normal;padding:0 5px}
+@media(max-width:850px){.app-shell{padding:0 22px}.content-grid,.wallet-layout,.admin-layout{grid-template-columns:1fr}.side-column{display:grid;grid-template-columns:1fr 1fr}.wallet-layout>.side-card{order:-1}}
+@media(max-width:570px){.app-shell{padding:0 15px}.topbar{height:66px}.welcome{padding:31px 0 24px;align-items:flex-start;gap:16px;flex-direction:column}.welcome h1{font-size:43px}.balance-card{width:100%;padding:15px 17px}.balance-card strong{font-size:24px;margin:8px 0}.game-tabs{gap:6px}.game-tab{padding:10px 8px;min-height:88px}.game-tab b{font-size:12px}.game-tab small{font-size:9px}.content-grid{gap:12px}.round-card{padding:16px 13px}.round-top{align-items:flex-start}.round-id{display:block;margin:7px 0 0 1px}.ticket-price{font-size:12px}.number-grid{gap:5px}.number{font-size:10px}.commitment{font-size:8px}.commitment code{font-size:8px}.side-column,.wallet-forms{grid-template-columns:1fr}.wallet-layout>.side-card{order:initial}.section-heading h2{font-size:20px}footer{gap:8px;flex-direction:column}footer span:last-child{line-height:1.6}}
